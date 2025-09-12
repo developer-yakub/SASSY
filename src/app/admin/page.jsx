@@ -1,865 +1,416 @@
-// // "use client";
-
-// // import { useState } from "react";
-// // import { Button } from "@/components/ui/button";
-// // import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-// // import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-// // import { Trash, Edit, Plus } from "lucide-react";
-// // import { motion } from "framer-motion";
-
-// // // Dummy data
-// // const initialOrders = [
-// //   {
-// //     id: 1,
-// //     product: {
-// //       title: "Classic Linen Blazer",
-// //       price: "₹6,999",
-// //       image: "/products/blazer.jpg",
-// //     },
-// //     status: "Pending",
-// //     payment: "Paid",
-// //     screenshot: "/proofs/blazer-payment.jpg",
-// //   },
-// //   {
-// //     id: 2,
-// //     product: {
-// //       title: "Vintage Oxford Shirt",
-// //       price: "₹2,499",
-// //       image: "/products/shirt.jpg",
-// //     },
-// //     status: "Delivered",
-// //     payment: "Paid",
-// //     screenshot: "/proofs/shirt-payment.jpg",
-// //   },
-// // ];
-
-// // const initialProducts = [
-// //   {
-// //     id: 1,
-// //     title: "Classic Linen Blazer",
-// //     price: "₹6,999",
-// //     description: "Tailored linen blazer for timeless style.",
-// //     images: ["/products/blazer.jpg"],
-// //   },
-// //   {
-// //     id: 2,
-// //     title: "Vintage Oxford Shirt",
-// //     price: "₹2,499",
-// //     description: "Premium cotton Oxford shirt.",
-// //     images: ["/products/shirt.jpg"],
-// //   },
-// // ];
-
-// // export default function AdminDashboard() {
-// //   const [orders, setOrders] = useState(initialOrders);
-// //   const [products, setProducts] = useState(initialProducts);
-// //   const [editingProduct, setEditingProduct] = useState(null);
-// //   const [addingProduct, setAddingProduct] = useState(false);
-
-// //   // Update order status
-// //   const updateOrderStatus = (id, newStatus) => {
-// //     setOrders((prev) =>
-// //       prev.map((o) => (o.id === id ? { ...o, status: newStatus } : o))
-// //     );
-// //   };
-
-// //   // Delete product
-// //   const deleteProduct = (id) => {
-// //     setProducts((prev) => prev.filter((p) => p.id !== id));
-// //   };
-
-// //   // Save edited product
-// //   const saveProduct = (updatedProduct) => {
-// //     if (editingProduct) {
-// //       setProducts((prev) =>
-// //         prev.map((p) => (p.id === updatedProduct.id ? updatedProduct : p))
-// //       );
-// //       setEditingProduct(null);
-// //     } else {
-// //       setProducts((prev) => [...prev, { ...updatedProduct, id: Date.now() }]);
-// //       setAddingProduct(false);
-// //     }
-// //   };
-
-// //   return (
-// //     <section className="w-full min-h-screen bg-[#fafafa] p-8">
-// //       <h1 className="text-4xl font-serif mb-8 text-gray-900">
-// //         Admin Dashboard
-// //       </h1>
-
-// //       <Tabs defaultValue="orders" className="space-y-8">
-// //         <TabsList>
-// //           <TabsTrigger value="orders">Orders</TabsTrigger>
-// //           <TabsTrigger value="products">Products</TabsTrigger>
-// //         </TabsList>
-
-// //         {/* Orders Tab */}
-// //         <TabsContent value="orders">
-// //           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-// //             {orders.map((order) => (
-// //               <motion.div
-// //                 key={order.id}
-// //                 initial={{ opacity: 0, y: 20 }}
-// //                 animate={{ opacity: 1, y: 0 }}
-// //                 transition={{ duration: 0.5 }}
-// //               >
-// //                 <Card className="rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 relative">
-// //                   <CardHeader className="p-4">
-// //                     <CardTitle className="text-lg font-serif">
-// //                       {order.product.title}
-// //                     </CardTitle>
-// //                     <p className="text-gray-600">{order.product.price}</p>
-// //                   </CardHeader>
-// //                   <CardContent className="p-0">
-// //                     <div className="relative h-48 w-full overflow-hidden rounded-b-2xl">
-// //                       <img
-// //                         src={order.product.image}
-// //                         alt={order.product.title}
-// //                         className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-// //                       />
-// //                       <div className="absolute top-2 left-2 bg-black/70 text-white px-2 py-1 rounded-full text-xs">
-// //                         {order.status}
-// //                       </div>
-// //                       <div className="absolute top-2 right-2 bg-white/90 text-gray-800 px-2 py-1 rounded-full text-xs">
-// //                         {order.payment}
-// //                       </div>
-// //                     </div>
-// //                     {order.screenshot && (
-// //                       <div className="mt-2 text-sm text-gray-500">
-// //                         Payment Proof:{" "}
-// //                         <a
-// //                           href={order.screenshot}
-// //                           target="_blank"
-// //                           rel="noopener noreferrer"
-// //                           className="underline hover:text-gray-900"
-// //                         >
-// //                           View Screenshot
-// //                         </a>
-// //                       </div>
-// //                     )}
-// //                   </CardContent>
-// //                   <div className="flex gap-2 p-4">
-// //                     {["Pending", "Delivered", "Paid"].map((status) => (
-// //                       <Button
-// //                         key={status}
-// //                         size="sm"
-// //                         variant="outline"
-// //                         onClick={() => updateOrderStatus(order.id, status)}
-// //                         className={`rounded-none ${
-// //                           order.status === status ? "bg-black text-white" : ""
-// //                         }`}
-// //                       >
-// //                         {status}
-// //                       </Button>
-// //                     ))}
-// //                   </div>
-// //                 </Card>
-// //               </motion.div>
-// //             ))}
-// //           </div>
-// //         </TabsContent>
-
-// //         {/* Products Tab */}
-// //         <TabsContent value="products">
-// //           <div className="flex justify-end mb-4">
-// //             <Button
-// //               size="sm"
-// //               onClick={() => setAddingProduct(true)}
-// //               className="flex items-center gap-2 rounded-none"
-// //             >
-// //               <Plus size={16} /> Add New Product
-// //             </Button>
-// //           </div>
-
-// //           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-// //             {products.map((product) => (
-// //               <Card
-// //                 key={product.id}
-// //                 className="rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 relative"
-// //               >
-// //                 <CardHeader className="p-4 flex justify-between items-start">
-// //                   <CardTitle className="text-lg font-serif">
-// //                     {product.title}
-// //                   </CardTitle>
-// //                   <div className="flex gap-2">
-// //                     <Button
-// //                       size="icon"
-// //                       variant="outline"
-// //                       onClick={() => setEditingProduct(product)}
-// //                     >
-// //                       <Edit size={16} />
-// //                     </Button>
-// //                     <Button
-// //                       size="icon"
-// //                       variant="outline"
-// //                       onClick={() => deleteProduct(product.id)}
-// //                     >
-// //                       <Trash size={16} />
-// //                     </Button>
-// //                   </div>
-// //                 </CardHeader>
-// //                 <CardContent className="p-0">
-// //                   <div className="h-48 w-full overflow-hidden rounded-b-2xl">
-// //                     <img
-// //                       src={product.images[0]}
-// //                       alt={product.title}
-// //                       className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-// //                     />
-// //                   </div>
-// //                   <p className="p-4 text-gray-600">{product.price}</p>
-// //                 </CardContent>
-// //               </Card>
-// //             ))}
-// //           </div>
-
-// //           {/* Edit / Add Product Form */}
-// //           {(editingProduct || addingProduct) && (
-// //             <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-// //               <Card className="w-full max-w-lg p-6 rounded-2xl relative">
-// //                 <h2 className="text-2xl font-serif mb-4">
-// //                   {editingProduct ? "Edit Product" : "Add Product"}
-// //                 </h2>
-// //                 <form
-// //                   onSubmit={(e) => {
-// //                     e.preventDefault();
-// //                     const form = e.target;
-// //                     const updated = {
-// //                       id: editingProduct?.id || Date.now(),
-// //                       title: form.title.value,
-// //                       price: form.price.value,
-// //                       description: form.description.value,
-// //                       images: form.images.value.split(",").map((i) => i.trim()),
-// //                     };
-// //                     saveProduct(updated);
-// //                   }}
-// //                   className="space-y-4"
-// //                 >
-// //                   <input
-// //                     name="title"
-// //                     defaultValue={editingProduct?.title || ""}
-// //                     placeholder="Title"
-// //                     className="w-full border rounded-md p-2"
-// //                     required
-// //                   />
-// //                   <input
-// //                     name="price"
-// //                     defaultValue={editingProduct?.price || ""}
-// //                     placeholder="Price"
-// //                     className="w-full border rounded-md p-2"
-// //                     required
-// //                   />
-// //                   <textarea
-// //                     name="description"
-// //                     defaultValue={editingProduct?.description || ""}
-// //                     placeholder="Description"
-// //                     className="w-full border rounded-md p-2"
-// //                     required
-// //                   />
-// //                   <input
-// //                     name="images"
-// //                     defaultValue={editingProduct?.images?.join(",") || ""}
-// //                     placeholder="Image URLs (comma separated)"
-// //                     className="w-full border rounded-md p-2"
-// //                     required
-// //                   />
-// //                   <div className="flex justify-end gap-2">
-// //                     <Button
-// //                       type="button"
-// //                       variant="outline"
-// //                       onClick={() => {
-// //                         setEditingProduct(null);
-// //                         setAddingProduct(false);
-// //                       }}
-// //                     >
-// //                       Cancel
-// //                     </Button>
-// //                     <Button type="submit" className="rounded-none">
-// //                       Save
-// //                     </Button>
-// //                   </div>
-// //                 </form>
-// //               </Card>
-// //             </div>
-// //           )}
-// //         </TabsContent>
-// //       </Tabs>
-// //     </section>
-// //   );
-// // }
-
-// "use client";
-
-// import { useState } from "react";
-// import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-// import { Button } from "@/components/ui/button";
-// import { Trash2, Edit, Plus } from "lucide-react";
-// import { AnimatePresence, motion } from "framer-motion";
-
-// export default function AdminDashboard() {
-//   const [orders, setOrders] = useState([
-//     {
-//       id: 1,
-//       product: {
-//         name: "Classic Linen Blazer",
-//         price: "₹6,999",
-//         image: "/products/blazer.jpg",
-//       },
-//       screenshot: "/screenshots/payment1.jpg",
-//       status: "Pending",
-//       payment: "Pending",
-//       date: "2025-09-10",
-//     },
-//     {
-//       id: 2,
-//       product: {
-//         name: "Vintage Oxford Shirt",
-//         price: "₹2,499",
-//         image: "/products/shirt.jpg",
-//       },
-//       screenshot: "/screenshots/payment2.jpg",
-//       status: "Delivered",
-//       payment: "Paid",
-//       date: "2025-09-08",
-//     },
-//   ]);
-
-//   const [products, setProducts] = useState([
-//     {
-//       id: 1,
-//       name: "Classic Linen Blazer",
-//       price: "₹6,999",
-//       description: "Timeless linen blazer",
-//       image: "/products/blazer.jpg",
-//     },
-//     {
-//       id: 2,
-//       name: "Vintage Oxford Shirt",
-//       price: "₹2,499",
-//       description: "Premium Oxford shirt",
-//       image: "/products/shirt.jpg",
-//     },
-//   ]);
-
-//   const handleOrderUpdate = (id, field, value) => {
-//     setOrders((prev) =>
-//       prev.map((order) =>
-//         order.id === id ? { ...order, [field]: value } : order
-//       )
-//     );
-//   };
-
-//   const handleDeleteProduct = (id) => {
-//     setProducts((prev) => prev.filter((p) => p.id !== id));
-//   };
-
-//   const handleAddProduct = () => {
-//     const newProduct = {
-//       id: Date.now(),
-//       name: "New Product",
-//       price: "₹0",
-//       description: "Description",
-//       image: "",
-//     };
-//     setProducts((prev) => [newProduct, ...prev]);
-//   };
-
-//   return (
-//     <section className="w-full px-6 py-12 bg-[#fafafa] min-h-screen">
-//       <h1 className="text-4xl font-serif mb-8">Admin Dashboard</h1>
-
-//       <Tabs defaultValue="orders" className="space-y-6">
-//         <TabsList>
-//           <TabsTrigger value="orders">Orders</TabsTrigger>
-//           <TabsTrigger value="products">Products</TabsTrigger>
-//         </TabsList>
-
-//         {/* Orders Tab */}
-//         <TabsContent value="orders">
-//           <div className="overflow-x-auto">
-//             <table className="min-w-full text-left border border-gray-200 rounded-xl">
-//               <thead className="bg-gray-100">
-//                 <tr>
-//                   <th className="px-4 py-2">Order ID</th>
-//                   <th className="px-4 py-2">Product</th>
-//                   <th className="px-4 py-2">Title</th>
-//                   <th className="px-4 py-2">Price</th>
-//                   <th className="px-4 py-2">Screenshot</th>
-//                   <th className="px-4 py-2">Payment</th>
-//                   <th className="px-4 py-2">Status</th>
-//                   <th className="px-4 py-2">Date</th>
-//                 </tr>
-//               </thead>
-//               <tbody className="divide-y divide-gray-200">
-//                 {orders
-//                   .sort((a, b) => {
-//                     // Pending & not paid first
-//                     if (
-//                       a.status === "Pending" &&
-//                       a.payment === "Pending" &&
-//                       !(b.status === "Pending" && b.payment === "Pending")
-//                     )
-//                       return -1;
-//                     if (
-//                       b.status === "Pending" &&
-//                       b.payment === "Pending" &&
-//                       !(a.status === "Pending" && a.payment === "Pending")
-//                     )
-//                       return 1;
-//                     return new Date(b.date) - new Date(a.date);
-//                   })
-//                   .map((order) => (
-//                     <tr key={order.id}>
-//                       <td className="px-4 py-2">{order.id}</td>
-//                       <td className="px-4 py-2 w-20">
-//                         <img
-//                           src={order.product.image}
-//                           alt={order.product.name}
-//                           className="w-16 h-16 object-cover rounded-lg"
-//                         />
-//                       </td>
-//                       <td className="px-4 py-2">{order.product.name}</td>
-//                       <td className="px-4 py-2">{order.product.price}</td>
-//                       <td className="px-4 py-2">
-//                         <a
-//                           href={order.screenshot}
-//                           target="_blank"
-//                           rel="noreferrer"
-//                           className="text-blue-600 hover:underline"
-//                         >
-//                           View
-//                         </a>
-//                       </td>
-//                       <td className="px-4 py-2">
-//                         <select
-//                           value={order.payment}
-//                           onChange={(e) =>
-//                             handleOrderUpdate(
-//                               order.id,
-//                               "payment",
-//                               e.target.value
-//                             )
-//                           }
-//                           className="border px-2 py-1 rounded"
-//                         >
-//                           <option>Paid</option>
-//                           <option>Pending</option>
-//                         </select>
-//                       </td>
-//                       <td className="px-4 py-2">
-//                         <select
-//                           value={order.status}
-//                           onChange={(e) =>
-//                             handleOrderUpdate(
-//                               order.id,
-//                               "status",
-//                               e.target.value
-//                             )
-//                           }
-//                           className="border px-2 py-1 rounded"
-//                         >
-//                           <option>Delivered</option>
-//                           <option>Pending</option>
-//                         </select>
-//                       </td>
-//                       <td className="px-4 py-2">{order.date}</td>
-//                     </tr>
-//                   ))}
-//               </tbody>
-//             </table>
-//           </div>
-//         </TabsContent>
-
-//         {/* Products Tab */}
-//         <TabsContent value="products">
-//           <div className="flex justify-end mb-4">
-//             <Button
-//               className="flex items-center gap-2"
-//               onClick={handleAddProduct}
-//             >
-//               <Plus size={18} /> Add Product
-//             </Button>
-//           </div>
-//           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-//             {products.map((product) => (
-//               <motion.div
-//                 key={product.id}
-//                 className="relative bg-white rounded-xl shadow p-4"
-//                 whileHover={{ scale: 1.03 }}
-//               >
-//                 <div className="absolute top-2 right-2 flex gap-2">
-//                   <button
-//                     onClick={() => handleDeleteProduct(product.id)}
-//                     className="text-red-600"
-//                   >
-//                     <Trash2 />
-//                   </button>
-//                   <button className="text-blue-600">
-//                     <Edit />
-//                   </button>
-//                 </div>
-
-//                 <div className="w-full h-48 bg-gray-200 rounded-lg flex items-center justify-center overflow-hidden">
-//                   {product.image ? (
-//                     <img
-//                       src={product.image}
-//                       alt={product.name}
-//                       className="w-full h-full object-cover"
-//                     />
-//                   ) : (
-//                     <div className="text-gray-500">Upload Image</div>
-//                   )}
-//                 </div>
-
-//                 <h3 className="mt-4 text-lg font-medium">{product.name}</h3>
-//                 <p className="text-gray-600">{product.price}</p>
-//                 <p className="text-sm text-gray-500">{product.description}</p>
-//               </motion.div>
-//             ))}
-//           </div>
-//         </TabsContent>
-//       </Tabs>
-//     </section>
-//   );
-// }
-
 "use client";
 
-import { useState } from "react";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
-import { Trash2, Edit, Plus, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { getAuth, onAuthStateChanged } from "firebase/auth";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  collection,
+  addDoc,
+} from "firebase/firestore";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { app } from "@/lib/firebase";
+
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
 
 export default function AdminDashboard() {
-  const [orders, setOrders] = useState([
-    {
-      id: 1,
-      product: {
-        name: "Classic Linen Blazer",
-        price: "₹6,999",
-        image: "/products/blazer.jpg",
-      },
-      screenshot: "/screenshots/payment1.jpg",
-      status: "Pending",
-      payment: "Pending",
-      date: "2025-09-10",
-    },
-    {
-      id: 2,
-      product: {
-        name: "Vintage Oxford Shirt",
-        price: "₹2,499",
-        image: "/products/shirt.jpg",
-      },
-      screenshot: "/screenshots/payment2.jpg",
-      status: "Delivered",
-      payment: "Paid",
-      date: "2025-09-08",
-    },
-  ]);
+  const [user, setUser] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [form, setForm] = useState({
+    title: "",
+    description: "",
+    price: "",
+    images: [],
+  });
+  const [uploading, setUploading] = useState(false);
+  const [message, setMessage] = useState({ type: "", text: "" });
+  const [imagePreviews, setImagePreviews] = useState([]);
 
-  const [products, setProducts] = useState([
-    {
-      id: 1,
-      name: "Classic Linen Blazer",
-      price: "₹6,999",
-      description: "Timeless linen blazer",
-      image: "/products/blazer.jpg",
-    },
-    {
-      id: 2,
-      name: "Vintage Oxford Shirt",
-      price: "₹2,499",
-      description: "Premium Oxford shirt",
-      image: "/products/shirt.jpg",
-    },
-  ]);
-
-  const [activeForm, setActiveForm] = useState(null); // { type: "add" | "edit", product: {...} }
-
-  const handleOrderUpdate = (id, field, value) => {
-    setOrders((prev) =>
-      prev.map((o) => (o.id === id ? { ...o, [field]: value } : o))
-    );
-  };
-
-  const handleDeleteProduct = (id) => {
-    setProducts((prev) => prev.filter((p) => p.id !== id));
-  };
-
-  const openAddForm = () => {
-    setActiveForm({
-      type: "add",
-      product: { name: "", price: "", description: "", image: "" },
+  // Check current user and role
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      if (currentUser) {
+        setUser(currentUser);
+        // Check role from Firestore
+        const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+        if (userDoc.exists()) {
+          const userData = userDoc.data();
+          if (userData.role === "admin") {
+            setIsAdmin(true);
+          } else {
+            setIsAdmin(false);
+          }
+        } else {
+          setIsAdmin(false);
+        }
+      } else {
+        setUser(null);
+        setIsAdmin(false);
+      }
+      setLoading(false);
     });
-  };
 
-  const openEditForm = (product) => {
-    setActiveForm({ type: "edit", product: { ...product } });
-  };
+    return () => unsubscribe();
+  }, []);
 
-  const handleFormChange = (field, value) => {
-    setActiveForm((prev) => ({
-      ...prev,
-      product: { ...prev.product, [field]: value },
-    }));
-  };
+  // Handle input changes
+  const onChange = (e) => {
+    const { name, value, files } = e.target;
+    if (name === "images") {
+      setForm((prev) => ({ ...prev, images: files }));
 
-  const handleFormSubmit = () => {
-    if (activeForm.type === "add") {
-      const newProduct = { ...activeForm.product, id: Date.now() };
-      setProducts((prev) => [newProduct, ...prev]);
-    } else if (activeForm.type === "edit") {
-      setProducts((prev) =>
-        prev.map((p) =>
-          p.id === activeForm.product.id ? activeForm.product : p
-        )
-      );
+      // Generate image previews
+      const fileArray = Array.from(files);
+      const previews = fileArray.map((file) => URL.createObjectURL(file));
+      setImagePreviews(previews);
+    } else {
+      setForm((prev) => ({ ...prev, [name]: value }));
     }
-    setActiveForm(null);
   };
+
+  // Upload images and save product
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setUploading(true);
+    setMessage({ type: "", text: "" });
+
+    try {
+      const imageUrls = [];
+      for (let i = 0; i < form.images.length; i++) {
+        const image = form.images[i];
+        const imageRef = ref(
+          storage,
+          `products/${user.uid}/${Date.now()}-${image.name}`
+        );
+        await uploadBytes(imageRef, image);
+        const url = await getDownloadURL(imageRef);
+        imageUrls.push(url);
+      }
+
+      await addDoc(collection(db, "products"), {
+        title: form.title,
+        description: form.description,
+        price: parseFloat(form.price),
+        imageUrls,
+        addedBy: user.uid,
+        createdAt: new Date(),
+      });
+
+      setMessage({ type: "success", text: "Product added successfully!" });
+      setForm({ title: "", description: "", price: "", images: [] });
+      setImagePreviews([]);
+    } catch (error) {
+      setMessage({
+        type: "error",
+        text: "Error uploading product: " + error.message,
+      });
+    }
+
+    setUploading(false);
+  };
+
+  if (loading)
+    return (
+      <div className="loading-container" aria-live="polite">
+        <p>Loading...</p>
+      </div>
+    );
+
+  if (!isAdmin)
+    return (
+      <div className="access-denied" aria-live="polite">
+        <p>Access Denied. You are not an admin.</p>
+      </div>
+    );
 
   return (
-    <section className="w-full px-6 py-12 bg-[#fafafa] min-h-screen">
-      <h1 className="text-4xl font-serif mb-8">Admin Dashboard</h1>
-
-      <Tabs defaultValue="orders" className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="orders">Orders</TabsTrigger>
-          <TabsTrigger value="products">Products</TabsTrigger>
-        </TabsList>
-
-        {/* Orders Tab */}
-        <TabsContent value="orders">
-          <div className="overflow-x-auto">
-            <table className="min-w-full text-left border border-gray-200 rounded-xl">
-              <thead className="bg-gray-100">
-                <tr>
-                  <th className="px-4 py-2">Order ID</th>
-                  <th className="px-4 py-2">Product</th>
-                  <th className="px-4 py-2">Title</th>
-                  <th className="px-4 py-2">Price</th>
-                  <th className="px-4 py-2">Screenshot</th>
-                  <th className="px-4 py-2">Payment</th>
-                  <th className="px-4 py-2">Status</th>
-                  <th className="px-4 py-2">Date</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                {orders
-                  .sort((a, b) => {
-                    if (
-                      a.status === "Pending" &&
-                      a.payment === "Pending" &&
-                      !(b.status === "Pending" && b.payment === "Pending")
-                    )
-                      return -1;
-                    if (
-                      b.status === "Pending" &&
-                      b.payment === "Pending" &&
-                      !(a.status === "Pending" && a.payment === "Pending")
-                    )
-                      return 1;
-                    return new Date(b.date) - new Date(a.date);
-                  })
-                  .map((order) => (
-                    <tr key={order.id}>
-                      <td className="px-4 py-2">{order.id}</td>
-                      <td className="px-4 py-2 w-20">
-                        <img
-                          src={order.product.image}
-                          alt={order.product.name}
-                          className="w-16 h-16 object-cover rounded-lg"
-                        />
-                      </td>
-                      <td className="px-4 py-2">{order.product.name}</td>
-                      <td className="px-4 py-2">{order.product.price}</td>
-                      <td className="px-4 py-2">
-                        <a
-                          href={order.screenshot}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-blue-600 hover:underline"
-                        >
-                          View
-                        </a>
-                      </td>
-                      <td className="px-4 py-2">
-                        <select
-                          value={order.payment}
-                          onChange={(e) =>
-                            handleOrderUpdate(
-                              order.id,
-                              "payment",
-                              e.target.value
-                            )
-                          }
-                          className="border px-2 py-1 rounded"
-                        >
-                          <option>Paid</option>
-                          <option>Pending</option>
-                        </select>
-                      </td>
-                      <td className="px-4 py-2">
-                        <select
-                          value={order.status}
-                          onChange={(e) =>
-                            handleOrderUpdate(
-                              order.id,
-                              "status",
-                              e.target.value
-                            )
-                          }
-                          className="border px-2 py-1 rounded"
-                        >
-                          <option>Delivered</option>
-                          <option>Pending</option>
-                        </select>
-                      </td>
-                      <td className="px-4 py-2">{order.date}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
+    <div className="dashboard-container">
+      <h1>Admin Dashboard - Add Product</h1>
+      <form
+        className="product-form"
+        onSubmit={handleSubmit}
+        aria-label="Add Product Form"
+      >
+        <div className="form-group">
+          <label htmlFor="title">Title</label>
+          <input
+            id="title"
+            type="text"
+            name="title"
+            placeholder="Enter product title"
+            value={form.title}
+            onChange={onChange}
+            required
+            aria-required="true"
+            maxLength={100}
+            disabled={uploading}
+          />
+        </div>
+        <div className="form-group">
+          <label htmlFor="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            placeholder="Write a brief description"
+            value={form.description}
+            onChange={onChange}
+            required
+            aria-required="true"
+            rows={4}
+            disabled={uploading}
+            maxLength={1000}
+          />
+        </div>
+        <div className="form-group-inline">
+          <div className="form-group price-group">
+            <label htmlFor="price">Price ($)</label>
+            <input
+              id="price"
+              type="number"
+              name="price"
+              value={form.price}
+              onChange={onChange}
+              step="0.01"
+              min="0"
+              required
+              aria-required="true"
+              disabled={uploading}
+              placeholder="0.00"
+            />
           </div>
-        </TabsContent>
-
-        {/* Products Tab */}
-        <TabsContent value="products">
-          <div className="flex justify-end mb-4">
-            <Button className="flex items-center gap-2" onClick={openAddForm}>
-              <Plus size={18} /> Add Product
-            </Button>
+          <div className="form-group images-group">
+            <label htmlFor="images">Images</label>
+            <input
+              id="images"
+              type="file"
+              name="images"
+              onChange={onChange}
+              multiple
+              accept="image/*"
+              required={!form.images.length}
+              disabled={uploading}
+              aria-required="true"
+            />
           </div>
+        </div>
 
-          {/* Add/Edit Product Form */}
-          <AnimatePresence>
-            {activeForm && (
-              <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                className="bg-white p-6 rounded-xl shadow-lg mb-6"
-              >
-                <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-xl font-medium">
-                    {activeForm.type === "add" ? "Add Product" : "Edit Product"}
-                  </h2>
-                  <button onClick={() => setActiveForm(null)}>
-                    <X />
-                  </button>
-                </div>
-
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div>
-                    <label className="block mb-1 font-medium">Name</label>
-                    <input
-                      type="text"
-                      value={activeForm.product.name}
-                      onChange={(e) => handleFormChange("name", e.target.value)}
-                      className="w-full border px-3 py-2 rounded"
-                    />
-                  </div>
-                  <div>
-                    <label className="block mb-1 font-medium">Price</label>
-                    <input
-                      type="text"
-                      value={activeForm.product.price}
-                      onChange={(e) =>
-                        handleFormChange("price", e.target.value)
-                      }
-                      className="w-full border px-3 py-2 rounded"
-                    />
-                  </div>
-                  <div>
-                    <label className="block mb-1 font-medium">
-                      Description
-                    </label>
-                    <textarea
-                      value={activeForm.product.description}
-                      onChange={(e) =>
-                        handleFormChange("description", e.target.value)
-                      }
-                      className="w-full border px-3 py-2 rounded"
-                    />
-                  </div>
-                  <div>
-                    <label className="block mb-1 font-medium">Image URL</label>
-                    <div className="w-full h-48 border border-gray-300 rounded flex items-center justify-center cursor-pointer">
-                      {activeForm.product.image ? (
-                        <img
-                          src={activeForm.product.image}
-                          alt="Preview"
-                          className="w-full h-full object-cover rounded"
-                        />
-                      ) : (
-                        <span className="text-gray-400">Click to add URL</span>
-                      )}
-                    </div>
-                    <input
-                      type="text"
-                      value={activeForm.product.image}
-                      onChange={(e) =>
-                        handleFormChange("image", e.target.value)
-                      }
-                      placeholder="Paste image URL here"
-                      className="mt-2 w-full border px-3 py-2 rounded"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex justify-end mt-4">
-                  <Button onClick={handleFormSubmit}>
-                    {activeForm.type === "add" ? "Add Product" : "Save Changes"}
-                  </Button>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Products Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {products.map((product) => (
-              <motion.div
-                key={product.id}
-                className="relative bg-white rounded-xl shadow p-4"
-                whileHover={{ scale: 1.03 }}
-              >
-                <div className="absolute top-2 right-2 flex gap-2">
-                  <button
-                    onClick={() => handleDeleteProduct(product.id)}
-                    className="text-red-600"
-                  >
-                    <Trash2 />
-                  </button>
-                  <button
-                    onClick={() => openEditForm(product)}
-                    className="text-blue-600"
-                  >
-                    <Edit />
-                  </button>
-                </div>
-
-                <div className="w-full h-48 bg-gray-200 rounded-lg flex items-center justify-center overflow-hidden">
-                  {product.image ? (
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="text-gray-500">Upload Image</div>
-                  )}
-                </div>
-
-                <h3 className="mt-4 text-lg font-medium">{product.name}</h3>
-                <p className="text-gray-600">{product.price}</p>
-                <p className="text-sm text-gray-500">{product.description}</p>
-              </motion.div>
-            ))}
+        {imagePreviews.length > 0 && (
+          <div className="image-preview-container" aria-live="polite">
+            <p>Selected Images:</p>
+            <div className="image-previews">
+              {imagePreviews.map((src, idx) => (
+                <img key={idx} src={src} alt={`Preview ${idx + 1}`} />
+              ))}
+            </div>
           </div>
-        </TabsContent>
-      </Tabs>
-    </section>
+        )}
+
+        <button type="submit" disabled={uploading} className="btn-submit">
+          {uploading ? (
+            <>
+              <span className="spinner" aria-hidden="true" /> Uploading...
+            </>
+          ) : (
+            "Add Product"
+          )}
+        </button>
+      </form>
+
+      {message.text && (
+        <div
+          className={`message ${
+            message.type === "error" ? "error" : "success"
+          }`}
+          role="alert"
+          aria-live="assertive"
+          tabIndex={0}
+        >
+          {message.text}
+          <button
+            onClick={() => setMessage({ type: "", text: "" })}
+            aria-label="Dismiss message"
+            className="dismiss-btn"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
+      <style jsx>{`
+        .dashboard-container {
+          max-width: 650px;
+          margin: 2rem auto;
+          padding: 1.5rem 2rem;
+          background: #fff;
+          border-radius: 8px;
+          box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+          font-family: Arial, sans-serif;
+          color: #111;
+        }
+        h1 {
+          text-align: center;
+          margin-bottom: 1.5rem;
+          font-weight: 700;
+          color: #222;
+        }
+        .product-form {
+          display: flex;
+          flex-direction: column;
+          gap: 1.25rem;
+        }
+        .form-group {
+          display: flex;
+          flex-direction: column;
+        }
+        .form-group-inline {
+          display: flex;
+          gap: 1rem;
+          flex-wrap: wrap;
+        }
+        .price-group {
+          flex: 0 0 140px;
+        }
+        .images-group {
+          flex-grow: 1;
+        }
+        label {
+          font-weight: 600;
+          margin-bottom: 0.3rem;
+          color: #333;
+        }
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        input[type="file"] {
+          padding: 0.5rem 0.75rem;
+          border: 1.8px solid #ccc;
+          border-radius: 4px;
+          font-size: 1rem;
+          font-family: inherit;
+          transition: border-color 0.2s ease;
+          outline-offset: 2px;
+        }
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        input[type="file"]:focus {
+          border-color: #007bff;
+        }
+        textarea {
+          resize: vertical;
+        }
+        .btn-submit {
+          padding: 0.6rem 1.4rem;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: white;
+          background-color: #007bff;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          align-self: center;
+          width: 180px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 0.5rem;
+          transition: background-color 0.3s ease;
+        }
+        .btn-submit:disabled {
+          background-color: #6c757d;
+          cursor: not-allowed;
+        }
+        .btn-submit:hover:not(:disabled) {
+          background-color: #0056b3;
+        }
+        .spinner {
+          border: 3px solid rgba(255, 255, 255, 0.5);
+          border-top: 3px solid #fff;
+          border-radius: 50%;
+          width: 18px;
+          height: 18px;
+          animation: spin 1s linear infinite;
+          display: inline-block;
+        }
+        @keyframes spin {
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+        .image-preview-container {
+          margin-top: -0.5rem;
+          margin-bottom: 1rem;
+        }
+        .image-previews {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+          margin-top: 0.3rem;
+        }
+        .image-previews img {
+          width: 70px;
+          height: 70px;
+          object-fit: cover;
+          border-radius: 6px;
+          border: 1px solid #ddd;
+          box-shadow: 0 1px 5px rgb(0 0 0 / 0.1);
+          transition: transform 0.2s ease;
+        }
+        .image-previews img:hover {
+          transform: scale(1.1);
+          box-shadow: 0 3px 10px rgb(0 0 0 / 0.15);
+        }
+        .message {
+          margin-top: 1.5rem;
+          padding: 1rem 1.25rem;
+          border-radius: 6px;
+          position: relative;
+          font-weight: 600;
+          user-select: text;
+          max-width: 100%;
+          box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        .message.success {
+          background-color: #d4edda;
+          border: 1px solid #c3e6cb;
+          color: #155724;
+        }
+        .message.error {
+          background-color: #f8d7da;
+          border: 1px solid #f5c6cb;
+          color: #721c24;
+        }
+        .dismiss-btn {
+          position: absolute;
+          top: 8px;
+          right: 12px;
+          background: transparent;
+          border: none;
+          font-size: 1.2rem;
+          font-weight: 700;
+          line-height: 1;
+          color: inherit;
+          cursor: pointer;
+          padding: 0;
+          user-select: none;
+        }
+        .loading-container,
+        .access-denied {
+          max-width: 400px;
+          margin: 3rem auto;
+          font-family: Arial, sans-serif;
+          text-align: center;
+          color: #555;
+          font-size: 1.2rem;
+        }
+      `}</style>
+    </div>
   );
 }

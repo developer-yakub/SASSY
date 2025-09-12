@@ -1,14 +1,61 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart, Menu, X } from "lucide-react";
+import { auth, db } from "@/lib/firebase"; // Import Firebase auth and db
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
+import { toast } from "react-toastify";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [user, setUser] = useState(null);
+  const [username, setUsername] = useState("");
+  const router = useRouter();
 
+  // Toggle mobile menu
   const toggleMobileMenu = () => setMobileOpen(!mobileOpen);
+
+  // Monitor auth state and fetch user data
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      if (currentUser) {
+        setUser(currentUser);
+        // Fetch username from Firestore
+        try {
+          const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+          if (userDoc.exists()) {
+            setUsername(userDoc.data().name || "User");
+          } else {
+            setUsername("User");
+          }
+        } catch (error) {
+          console.error("Error fetching user data:", error);
+          setUsername("User");
+        }
+      } else {
+        setUser(null);
+        setUsername("");
+      }
+    });
+
+    // Cleanup subscription
+    return () => unsubscribe();
+  }, []);
+
+  // Handle logout
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      toast.success("Logged out successfully!");
+      router.push("/"); // Redirect to homepage
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
 
   return (
     <nav className="w-full bg-white shadow-md fixed top-0 z-50">
@@ -40,14 +87,25 @@ export default function Navbar() {
 
           {/* Right side */}
           <div className="flex items-center space-x-4">
-            <Link href={"/cart"}>
+            <Link href="/cart">
               <Button variant="ghost" size="icon">
                 <ShoppingCart className="h-5 w-5" />
               </Button>
             </Link>
-            <Button asChild>
-              <Link href="/login">Sign In</Link>
-            </Button>
+
+            {/* Conditional Auth Buttons */}
+            {user ? (
+              <>
+                <span className="text-gray-700">Hi: {username}</span>
+                <Button variant="outline" onClick={handleLogout}>
+                  Logout
+                </Button>
+              </>
+            ) : (
+              <Button asChild>
+                <Link href="/login">Sign In</Link>
+              </Button>
+            )}
 
             {/* Mobile menu button */}
             <button
@@ -85,6 +143,22 @@ export default function Navbar() {
               placeholder="Search..."
               className="mt-2 px-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-black"
             />
+            {/* Mobile Auth Links */}
+            {user ? (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  handleLogout();
+                  toggleMobileMenu();
+                }}
+              >
+                Logout
+              </Button>
+            ) : (
+              <Link href="/login" onClick={toggleMobileMenu}>
+                Sign In
+              </Link>
+            )}
           </div>
         </div>
       )}
